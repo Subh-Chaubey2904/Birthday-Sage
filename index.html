@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Sage 🎂 — A Thank You Just For You</title>
+  <meta name="description" content="A personal, animated birthday thank-you experience crafted just for you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- FLOATING EMOJI BACKGROUND -->
+  <div id="emoji-bg" aria-hidden="true"></div>
+
+  <!-- Confetti canvas (persistent, used on pages 1 & 3) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mini confetti canvas (used on page 2 transitions) -->
+  <canvas id="mini-confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       LOADING SCREEN
+       ============================================================ -->
+  <div id="loading-screen" role="status" aria-label="Loading">
+    <p class="loader-text">🎂 Loading Vibes...</p>
+    <div class="loader-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       THANK YOU OVERLAY (appears after name submit)
+       ============================================================ -->
+  <div id="thankyou-overlay" aria-live="polite">
+    <h2 class="ty-headline" id="ty-nametag">Thank You ❤️</h2>
+    <p class="ty-sub" id="ty-sub" style="opacity:0;transition:opacity 0.5s ease;">
+      Wait... it's not over yet 👀
+    </p>
+  </div>
+
+  <!-- ============================================================
+       PAGE 1 — LANDING
+       ============================================================ -->
+  <section id="page-landing" class="page" aria-label="Welcome page">
+    <div class="landing-inner">
+
+      <div class="badge">🎉 &nbsp;A Thank You Experience</div>
+
+      <h1 class="landing-title">
+        Birth<span>day</span><br />Sage 🎂
+      </h1>
+
+      <p class="landing-subtitle">
+        Made with love, just for someone special 💛
+      </p>
+
+      <div class="input-group">
+        <label for="name-input" style="font-weight:800;font-size:1rem;color:var(--deep);text-align:left;">
+          Your name, please:
+        </label>
+        <input id="name-input" class="retro-input" type="text" placeholder="e.g. Alex, Priya, Sam..." maxlength="40"
+          autocomplete="off" aria-label="Enter your name" />
+        <button id="continue-btn" class="retro-btn btn-primary" aria-label="Continue to thank-you message">
+          Continue &nbsp;✨
+        </button>
+      </div>
+
+      <div class="landing-emojis">
+        <span>🎈</span>
+        <span>🌟</span>
+        <span>🎊</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 2 — INTERACTIVE (3 Cards)
+       ============================================================ -->
+  <section id="page-interactive" class="page" aria-label="Interactive thank-you page">
+
+    <div class="page-header">
+      <h2>Hey <span id="interactive-name">Friend</span>! 👋</h2>
+      <p>Three things I made for you — enjoy every bit 💛</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- ─── Card 1: Video ─── -->
+      <article class="retro-card" id="card-video">
+        <div class="card-header">
+          <span class="card-emoji">🎬</span>
+          <h3 class="card-title">Laughs on Me</h3>
+          <span class="card-tag tag-red">VIDEO</span>
+        </div>
+        <div class="card-body">
+
+          <!-- Video wrapper — uses <video> tag with src -->
+          <div class="video-wrapper" id="video-wrapper">
+            <!--
+              Replace "your-video.mp4" with the actual video file path.
+              Supported formats: mp4, webm, ogg.
+              Place the video file in the same folder as index.html or adjust the path.
+            -->
+            <video id="meme-video" src="Aasmaan.mp4" controls autoplay muted loop playsinline preload="metadata"
+              aria-label="Funny video for you">
+              <!-- Fallback message for very old browsers -->
+              Your browser does not support the video tag.
+            </video>
+
+            <!-- Overlay shown when video src is the placeholder or fails to load -->
+            <div class="video-placeholder" id="video-placeholder">
+              <div class="vp-icon">🎬</div>
+              <p class="vp-title">Add Your Video!</p>
+              <p class="vp-hint">Replace <code>your-video.mp4</code> in the HTML<br />with your actual video file path.
+              </p>
+            </div>
+          </div>
+
+          <div class="video-caption">This one's for you 😂</div>
+        </div>
+      </article>
+
+      <!-- ─── Card 2: Photo Upload ─── -->
+      <article class="retro-card" id="card-upload">
+        <div class="card-header">
+          <span class="card-emoji">📸</span>
+          <h3 class="card-title">Your Memory</h3>
+          <span class="card-tag tag-yellow">UPLOAD</span>
+        </div>
+        <div class="card-body">
+
+          <!-- Upload zone -->
+          <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-label="Upload a photo">
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/gif,image/webp"
+              aria-label="Choose image file" />
+            <div class="upload-icon">🖼️</div>
+            <p class="upload-text">Drop a photo here or click to browse</p>
+            <p class="upload-hint">JPEG · PNG · GIF · WEBP</p>
+          </div>
+
+          <!-- Preview -->
+          <div class="preview-container" id="preview-wrap">
+            <img id="preview-img" class="preview-img" src="" alt="Your uploaded memory" />
+            <p class="preview-label">📸 Saved for the memory wall!</p>
+            <button id="clear-photo" class="retro-btn btn-secondary btn-sm">
+              Change Photo 🔄
+            </button>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ─── Card 3: Heartfelt Message ─── -->
+      <article class="retro-card" id="card-message">
+        <div class="card-header">
+          <span class="card-emoji">💌</span>
+          <h3 class="card-title">From the Heart</h3>
+          <span class="card-tag tag-green">MESSAGE</span>
+        </div>
+        <div class="card-body">
+
+          <div class="message-box">
+            <p class="message-text" id="typewriter-text"></p>
+            <span class="cursor-blink" id="cursor"></span>
+            <p class="message-sig">— With love 🧡</p>
+          </div>
+
+          <!-- Emoji Reactions -->
+          <div class="reaction-row" aria-label="Emoji reactions">
+            <button class="reaction-btn" data-emoji="❤️" title="Love" aria-label="React with love">❤️</button>
+            <button class="reaction-btn" data-emoji="😭" title="Touched" aria-label="React with tears">😭</button>
+            <button class="reaction-btn" data-emoji="🥰" title="Adore" aria-label="React with adoration">🥰</button>
+            <button class="reaction-btn" data-emoji="🙏" title="Grateful" aria-label="React with gratitude">🙏</button>
+            <button class="reaction-btn" data-emoji="🎉" title="Celebrate"
+              aria-label="React with celebration">🎉</button>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Bottom nav -->
+    <nav class="bottom-nav">
+      <button id="next-btn" class="retro-btn btn-next" aria-label="Go to farewell page">
+        See the Goodbye 👋 &nbsp;→
+      </button>
+    </nav>
+
+  </section>
+
+  <!-- ============================================================
+       PAGE 3 — FINAL GOODBYE
+       ============================================================ -->
+  <section id="page-final" class="page" aria-label="Farewell page">
+    <div class="final-inner">
+
+      <!-- Animated SVG Character -->
+      <div class="character-wrap">
+        <svg class="character-svg" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"
+          aria-label="Cartoon character waving goodbye" role="img">
+          <ellipse cx="100" cy="252" rx="45" ry="8" fill="rgba(0,0,0,0.25)" />
+          <rect x="62" y="120" width="76" height="90" rx="18" fill="#FF6B2B" stroke="#1A0A00" stroke-width="3" />
+          <rect x="78" y="160" width="44" height="28" rx="8" fill="rgba(0,0,0,0.15)" />
+          <line x1="91" y1="128" x2="86" y2="148" stroke="#1A0A00" stroke-width="2" stroke-linecap="round" />
+          <line x1="109" y1="128" x2="114" y2="148" stroke="#1A0A00" stroke-width="2" stroke-linecap="round" />
+          <rect x="72" y="200" width="24" height="52" rx="10" fill="#1A0A00" />
+          <rect x="104" y="200" width="24" height="52" rx="10" fill="#1A0A00" />
+          <ellipse cx="84" cy="252" rx="16" ry="8" fill="#FFD93D" stroke="#1A0A00" stroke-width="2" />
+          <ellipse cx="116" cy="252" rx="16" ry="8" fill="#FFD93D" stroke="#1A0A00" stroke-width="2" />
+          <rect x="36" y="122" width="28" height="14" rx="7" fill="#FF9A5C" stroke="#1A0A00" stroke-width="2.5" />
+          <circle cx="34" cy="129" r="10" fill="#FFDDB3" stroke="#1A0A00" stroke-width="2.5" />
+          <g class="char-hand">
+            <rect x="136" y="120" width="28" height="14" rx="7" fill="#FF9A5C" stroke="#1A0A00" stroke-width="2.5" />
+            <circle cx="166" cy="115" r="12" fill="#FFDDB3" stroke="#1A0A00" stroke-width="2.5" />
+            <ellipse cx="162" cy="104" rx="4" ry="6" fill="#FFDDB3" stroke="#1A0A00" stroke-width="1.5" />
+            <ellipse cx="170" cy="103" rx="4" ry="7" fill="#FFDDB3" stroke="#1A0A00" stroke-width="1.5" />
+            <ellipse cx="178" cy="105" rx="3.5" ry="6" fill="#FFDDB3" stroke="#1A0A00" stroke-width="1.5" />
+            <ellipse cx="157" cy="108" rx="3" ry="5" fill="#FFDDB3" stroke="#1A0A00" stroke-width="1.5"
+              transform="rotate(-20 157 108)" />
+          </g>
+          <rect x="88" y="105" width="24" height="20" rx="6" fill="#FFDDB3" stroke="#1A0A00" stroke-width="2" />
+          <ellipse cx="100" cy="82" rx="38" ry="35" fill="#FFDDB3" stroke="#1A0A00" stroke-width="3" />
+          <path d="M62 72 Q65 45 100 42 Q135 45 138 72 Q125 58 100 57 Q75 58 62 72Z" fill="#1A0A00" />
+          <path d="M95 42 Q98 30 105 36" stroke="#1A0A00" stroke-width="4" fill="none" stroke-linecap="round" />
+          <ellipse cx="86" cy="78" rx="6" ry="7" fill="white" />
+          <ellipse cx="114" cy="78" rx="6" ry="7" fill="white" />
+          <ellipse cx="87" cy="79" rx="3.5" ry="4" fill="#1A0A00" />
+          <ellipse cx="115" cy="79" rx="3.5" ry="4" fill="#1A0A00" />
+          <circle cx="89" cy="77" r="1.2" fill="white" />
+          <circle cx="117" cy="77" r="1.2" fill="white" />
+          <path d="M79 70 Q86 66 93 70" stroke="#1A0A00" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M107 70 Q114 66 121 70" stroke="#1A0A00" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M85 95 Q100 112 115 95" stroke="#1A0A00" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M88 99 Q100 110 112 99" fill="white" stroke="none" />
+          <ellipse cx="78" cy="88" rx="8" ry="5" fill="rgba(255,77,141,0.28)" />
+          <ellipse cx="122" cy="88" rx="8" ry="5" fill="rgba(255,77,141,0.28)" />
+        </svg>
+        <div class="sparkle-ring"></div>
+      </div>
+
+      <h2 class="final-headline">
+        See you soon,<br /><span id="final-name" style="color:var(--pink-lite);">Friend</span>! 😊
+      </h2>
+
+      <p class="final-sub">
+        You made this birthday extra special. Carry this warmth with you wherever you go. Until next time! 🌟
+      </p>
+
+      <button id="music-btn" class="retro-btn music-toggle" aria-label="Toggle background music">
+        🎵 Play Music
+      </button>
+
+      <!-- Replay confetti button -->
+      <button id="confetti-btn" class="retro-btn btn-confetti" aria-label="Replay confetti">
+        🎊 More Confetti!
+      </button>
+
+      <div class="final-tags" aria-label="Thank you tags">
+        <span class="final-tag tag-a">Made with ❤️</span>
+        <span class="final-tag tag-b">Just for you 🎂</span>
+        <span class="final-tag tag-c">Stay awesome ✨</span>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
